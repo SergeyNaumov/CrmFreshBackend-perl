@@ -65,13 +65,15 @@ sub save_upload{
   unless($s->{req}){
     $s->{req}=Plack::Request->new($s->{vars}->{env});
   }
+
+
   #my $u=$s->{req}->upload($args{var});
   $s->print_error("argument var not found!") unless($args{var});
   $s->print_error("argument to not found!") unless($args{to});
   my $list=[];
   if($args{multi}){
     #print "var: $args{var}\n";
-    $list=$s->upload_filename('attach',1); # $args{var}
+    $list=$s->upload_filename($args{var},1); # $args{var}
   }
   else{
     

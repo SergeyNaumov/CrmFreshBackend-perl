@@ -228,6 +228,7 @@ sub get_rules{
               
               $s->print_json(
                 {
+                  success=>\1,
                   curdate=>$curdate,
                   news_list=>$s->{db}->query(
                     query=>q{SELECT header,DATE_FORMAT(registered, '%e.%m.%y') registered, body from crm_news order by registered desc limit 5},

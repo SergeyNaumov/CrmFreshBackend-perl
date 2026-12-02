@@ -141,7 +141,7 @@ sub process{
               my $i=0;
               #print "multiload var: $child_field->{name} filedir:$child_field->{filedir} resize: $child_field->{resize}\n";
               my $uploads=$s->save_upload(
-                  var=>"$child_field->{name}",
+                  var=>"attach", #"$child_field->{name}",
                   to=>"$child_field->{filedir}",
                   multi=>"1",
                   resize=>$child_field->{resize}

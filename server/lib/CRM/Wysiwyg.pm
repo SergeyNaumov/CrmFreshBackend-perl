@@ -43,7 +43,7 @@ sub process{
           }
           elsif($action eq 'upload'){
             my $uploads=[];
-
+            print "UPLOAD";
             unless(scalar(@{$errors})){
                 $uploads=$s->save_upload(
                     var=>'file',
@@ -51,10 +51,12 @@ sub process{
                     multi=>1,
                     original=>1
                 );
+
             }
 
             # загрузка файлов в wysiwyg-редакторе
             $file_list=get_file_list('s'=>$s, path=>$path,errors=>$errors,form=>$form);
+
 
             $s->print_json({
                 success=>scalar(@{$errors})?0:1,
